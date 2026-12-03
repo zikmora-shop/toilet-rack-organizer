@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ZikMora — منظم رفوف الحمام فوق المرحاض</title>
+
+  <!-- الخطوط العربية + خط Cinzel Decorative للوغو ZikMora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1391239479524311');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1391239479524311&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+            logo: ['"Cinzel Decorative"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .zikmora-logo {
+      font-family: 'Cinzel Decorative', serif;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body class="bg-[#ECE8E1] text-slate-800 antialiased selection:bg-green-200 selection:text-[#35483D]">
+
+  <!-- إطار التطبيق المخصص للهاتف (480px) -->
+  <div class="relative mx-auto min-h-screen w-full max-w-[480px] bg-[#FAF8F5] shadow-2xl">
+
+    <!-- شريط علوي أنيق -->
+    <div class="bg-[#35483D] px-3 py-2 text-center text-[11px] font-bold text-stone-300">
+      🚚 توصيل مجاني لجميع المدن المغربية • الدفع عند الاستلام
+    </div>
+
+    <!-- الهيدر مع لوغو ZikMora بخط Cinzel Decorative -->
+    <header class="sticky top-0 z-30 flex items-center justify-between border-b border-stone-200/90 bg-white/95 px-4 py-3 backdrop-blur">
+      <a href="#" class="zikmora-logo text-xl font-black text-[#35483D] transition hover:text-green-700">
+        ZikMora
+      </a>
+
+      <a
+        href="#order-form"
+        class="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-extrabold text-white shadow-sm shadow-green-600/25 transition hover:bg-[#1EBE5D] active:scale-95"
+      >
+        اطلب الآن
+      </a>
+    </header>
+
+    <!-- قسم البداية (Hero Section) بتصميم مشرق ومنظم -->
+    <section class="bg-gradient-to-b from-white via-[#FAF8F5] to-[#F3EFE8] px-4 pt-5 pb-6">
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-[11px] font-extrabold text-green-800">
+          ✦ تنظيم أنيق
+        </span>
+        <span class="rounded-full bg-[#35483D]/10 px-2.5 py-1 text-[11px] font-extrabold text-[#35483D]">
+          استغلال ذكي للمساحة
+        </span>
+      </div>
+
+      <h1 class="mt-3 text-2xl font-black leading-[1.35] text-[#35483D]">
+        رتّب حمامك واستغل المساحة <span class="text-green-700">بكل أناقة!</span>
+      </h1>
+
+      <p class="mt-2 text-xs leading-relaxed text-slate-600">
+        خلي مستلزمات الحمام ديالك منظمة وفي متناول يدك مع <strong class="text-[#35483D]">منظم الرفوف فوق المرحاض.</strong> كيستغل المساحة اللي غالباً كتبقى فارغة وكيعاونك تحافظ على حمام مرتب وأنيق.
+      </p>
+
+      <!-- عرض المنتج والصورة -->
+      <div class="relative mt-4 overflow-hidden rounded-3xl border border-stone-200/90 bg-white p-4 shadow-sm">
+        <div id="productGallery" class="relative" dir="ltr">
+          <div id="galleryTrack" class="flex w-full overflow-x-auto" style="scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch">
+            <img src="product1.jpg" alt="منظم رفوف الحمام بثلاثة مستويات فوق المرحاض" class="h-72 w-full shrink-0 object-contain" style="scroll-snap-align:start;scroll-snap-stop:always" draggable="false" />
+          </div>
+          <div id="galleryDots" class="flex justify-center flex-wrap gap-2 mt-2" style="display:none"></div>
+        </div>
+        <script>
+          (() => {
+            const gallery = document.getElementById('productGallery');
+            const track = document.getElementById('galleryTrack');
+            const dots = document.getElementById('galleryDots');
+            const photos = [];
+            let current = 0;
+            function renderDots() {
+              dots.style.display = photos.length < 2 ? 'none' : 'flex';
+              dots.replaceChildren();
+              photos.forEach((_, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', 'الصورة ' + (i + 1));
+                b.setAttribute('aria-current', String(i === current));
+                b.className = 'w-2.5 h-2.5 rounded-full ' + (i === current ? 'bg-[#35483D]' : 'bg-stone-300');
+                b.onclick = () => track.scrollTo({left:i * track.clientWidth, behavior:'smooth'});
+                dots.appendChild(b);
+              });
+            }
+            track.addEventListener('scroll', () => {
+              const next = Math.max(0, Math.min(photos.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+              if (next !== current) { current = next; renderDots(); }
+            }, {passive:true});
+            function load(n) {
+              const probe = new Image();
+              const src = 'product' + n + '.jpg';
+              probe.onload = () => {
+                photos.push(src);
+                if (n > 1) {
+                  probe.alt = 'صورة المنتج ' + n;
+                  probe.className = 'h-72 w-full shrink-0 object-contain';
+                  probe.style.scrollSnapAlign = 'start';
+                  probe.style.scrollSnapStop = 'always';
+                  probe.draggable = false;
+                  track.appendChild(probe);
+                }
+                renderDots(); load(n + 1);
+              };
+              probe.onerror = () => { if (!photos.length) { gallery.classList.add('hidden'); document.getElementById('galleryFallback').classList.remove('hidden'); } };
+              probe.src = src;
+            }
+            load(1);
+          })();
+        </script>
+        <div id="galleryFallback" class="hidden rounded-xl border border-stone-200 bg-stone-50 p-6 text-center text-slate-700">
+          <p class="text-sm font-extrabold">منظم رفوف الحمام بثلاثة مستويات</p>
+          <p class="mt-1 text-xs text-green-700">صورة منظم رفوف الحمام</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- مقارنة الأسعار: أضف صور comparison1.jpg و comparison2.jpg بجانب index.html -->
+    <section id="price-comparison" class="px-4 py-4 bg-[#FAF8F5]">
+      <div class="rounded-2xl border border-stone-200 bg-white p-3 text-center">
+        <h2 class="text-xl font-black text-[#35483D]">قارن الأسعار واختر الأنسب لك</h2>
+        <p class="mt-1 text-xs text-slate-500">أسعار نفس المنتج على مواقع مختلفة</p>
+        <div id="comparison-cards" class="mt-3 grid grid-cols-2 gap-2"></div>
+        <div class="mt-3 rounded-xl border border-green-600/40 bg-green-50 p-3">
+          <div class="zikmora-logo text-lg font-black text-[#35483D]">ZikMora</div>
+          <div class="text-3xl font-black text-green-700" style="position:relative;top:-4px">229 درهم</div>
+          <p class="text-xs text-slate-600">التوصيل مجاني • الدفع عند الاستلام</p>
+        </div>
+      </div>
+      <script>
+        (() => {
+          const cards = document.getElementById('comparison-cards');
+          // عدّل عناوين المقارنة هنا حسب المتاجر الحقيقية
+          const comparisonTitles = ['249 درهم على ifolki.ma', '264 درهم على jumia.ma'];
+          // أضف صوراً حقيقية تتضمن اسم المتجر والثمن وتاريخ التحقق وشروط التوصيل.
+          for (let n = 1; n <= 2; n++) {
+            const img = new Image();
+            img.alt = 'عرض متجر آخر ' + n;
+            img.className = 'w-full h-auto rounded-lg';
+            img.onload = () => {
+              const card = document.createElement('div');
+              card.className = 'rounded-xl border border-stone-200 p-2';
+              card.style.order = n;
+              const heading = document.createElement('h3');
+              heading.className = 'mb-2 text-xs font-bold text-[#35483D]';
+              heading.textContent = comparisonTitles[n - 1];
+              card.appendChild(heading);
+              card.appendChild(img);
+              cards.appendChild(card);
+            };
+            img.src = 'comparison' + n + '.jpg';
+          }
+        })();
+      </script>
+    </section>
+
+    <!-- استمارة الطلب (Checkout Express) مباشرة تحت صورة المنتج -->
+    <section id="order-form" class="scroll-mt-20 border-y-2 border-green-600/30 bg-[#FAF8F5] px-4 pt-3 pb-6">
+      <div class="text-center">
+        <h2 class="mt-0 text-xl font-black text-[#35483D]">للطلب، المرجو إدخال المعلومات أسفله</h2>
+        <p class="mt-1 text-xs text-slate-500">يرجى التأكد من صحة المعلومات قبل الطلب</p>
+      </div>
+
+      <form id="codForm" class="mt-2 space-y-4" novalidate>
+
+        <!-- معلومات الزبون -->
+
+        <!-- معلومات الزبون -->
+        <div class="space-y-3 pt-1">
+          <div>
+            <label for="customerName" class="sr-only">الاسم</label>
+            <input
+              id="customerName"
+              name="Name"
+              type="text"
+              required
+              placeholder="الاسم"
+              class="min-h-[52px] w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-slate-900 placeholder-slate-400 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-600/20"
+            />
+          </div>
+
+          <div>
+            <label for="customerPhone" class="sr-only">رقم الهاتف</label>
+            <input
+              id="customerPhone"
+              name="Phone"
+              type="tel"
+              inputmode="tel"
+              dir="rtl"
+              required
+              placeholder="رقم الهاتف"
+              class="min-h-[52px] w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-slate-900 placeholder-slate-400 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-600/20"
+            />
+          </div>
+
+          <div>
+            <label for="customerCity" class="sr-only">المدينة</label>
+            <input
+              id="customerCity"
+              name="City"
+              type="text"
+              required
+              placeholder="المدينة"
+              class="min-h-[52px] w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-slate-900 placeholder-slate-400 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-600/20"
+            />
+          </div>
+        </div>
+
+        <!-- رسالة خطأ التحقق -->
+        <p id="formError" class="hidden rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-center text-xs font-bold text-red-600"></p>
+
+        <!-- ملخص الطلب -->
+        <div class="rounded-2xl border border-stone-200 bg-white p-3.5 text-xs">
+          <div class="flex items-center justify-between text-slate-600">
+            <span>المنتج:</span>
+            <span id="summaryPack" class="font-extrabold text-[#35483D]"> منظم رفوف الحمام (x1) </span>
+          </div>
+          <div class="mt-1.5 flex items-center justify-between text-slate-600">
+            <span>التوصيل:</span>
+            <span class="font-bold text-green-700">مجاني (0 درهم)</span>
+          </div>
+          <div class="mt-2 flex items-center justify-between border-t border-stone-200 pt-2 text-sm font-black text-green-700">
+            <span>مجموع الدفع :</span>
+            <span id="summaryPrice">229 درهم</span>
+          </div>
+        </div>
+
+        <!-- زر تأكيد الطلب -->
+        <button
+          id="submitBtn"
+          type="submit"
+          class="flex min-h-[54px] w-full cursor-pointer items-center justify-center rounded-2xl bg-green-700 px-5 py-3.5 text-base font-black text-white shadow-md shadow-green-700/25 transition hover:bg-green-800 active:scale-[0.99] disabled:opacity-60"
+        >
+          اطلب الآن
+        </button>
+      </form>
+    </section>
+
+    <!-- شريط المواصفات الأساسية -->
+    <section class="border-b border-stone-200/80 bg-white px-4 py-4">
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="rounded-2xl bg-[#FAF8F5] p-3 border border-stone-200/70">
+          <p class="text-sm font-black text-green-700">3 رفوف</p>
+          <p class="mt-0.5 text-[11px] font-bold text-slate-600">مساحة تخزين عملية</p>
+        </div>
+        <div class="rounded-2xl bg-[#FAF8F5] p-3 border border-stone-200/70">
+          <p class="text-sm font-black text-[#35483D]">تصميم عمودي</p>
+          <p class="mt-0.5 text-[11px] font-bold text-slate-600">استغلال المساحة</p>
+        </div>
+        <div class="rounded-2xl bg-[#FAF8F5] p-3 border border-stone-200/70">
+          <p class="text-sm font-black text-green-700">رفوف مفتوحة</p>
+          <p class="mt-0.5 text-[11px] font-bold text-slate-600">سهولة الوصول</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- المميزات والاستخدامات -->
+    <section class="space-y-4 px-4 py-6">
+      <div>
+        <h2 class="mt-0.5 text-lg font-black text-[#35483D]">علاش غادي يعجبك فـ الاستعمال اليومي؟</h2>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex items-start gap-3 rounded-2xl border border-stone-200/80 bg-white p-3.5 shadow-2xs">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-green-100 text-base">▤</span>
+          <div>
+            <h3 class="text-xs font-black text-[#35483D]">3 رفوف لتنظيم مستلزمات الحمام</h3>
+            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-600">
+              نظم المناشف ومستحضرات العناية ومستلزماتك اليومية وخلي كل حاجة فبلاصتها.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 rounded-2xl border border-stone-200/80 bg-white p-3.5 shadow-2xs">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-stone-100 text-base">↟</span>
+          <div>
+            <h3 class="text-xs font-black text-[#35483D]">كيستغل المساحة فوق المرحاض</h3>
+            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-600">
+              تصميم عمودي عملي كيستغل المساحة اللي غالباً كتبقى فارغة، بلا ما يزيد يزاحم الأرضية.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 rounded-2xl border border-stone-200/80 bg-white p-3.5 shadow-2xs">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-base">✧</span>
+          <div>
+            <h3 class="text-xs font-black text-[#35483D]">رفوف مفتوحة وسهلة الوصول</h3>
+            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-600">
+              شوف مستلزماتك بلمحة ووصل ليها بسهولة بلا تقليب.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 rounded-2xl border border-stone-200/80 bg-white p-3.5 shadow-2xs">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-green-100 text-base">🏠</span>
+          <div>
+            <h3 class="text-xs font-black text-[#35483D]">تصميم أبيض أنيق وعصري</h3>
+            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-600">
+              كيناسب أنماط ديكور مختلفة وكيعطي للحمام مظهراً أكثر ترتيباً.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 rounded-2xl border border-stone-200/80 bg-white p-3.5 shadow-2xs">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-base">🔧</span>
+          <div>
+            <h3 class="text-xs font-black text-[#35483D]">ملحقات وتعليمات للتركيب</h3>
+            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-600">
+              كيتوفر على ملحقات التركيب وتعليمات مفصلة وسهلة حسب وصف المنتج.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- مقارنة سريعة -->
+      <div class="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+        <div class="grid grid-cols-2 divide-x divide-x-reverse divide-stone-200 text-xs">
+          <div class="p-3.5 bg-green-50/40">
+            <p class="font-black text-green-800">مع هذا المنظم</p>
+            <ul class="mt-2 space-y-1.5 text-[11px] font-semibold text-slate-700">
+              <li>✓ 3 رفوف للتخزين</li>
+              <li>✓ استغلال المساحة العمودية</li>
+              <li>✓ مستلزمات واضحة وسهلة الوصول</li>
+              <li>✓ مظهر أكثر ترتيباً</li>
+            </ul>
+          </div>
+          <div class="p-3.5">
+            <p class="font-black text-slate-400">بدون هذا المنظم</p>
+            <ul class="mt-2 space-y-1.5 text-[11px] text-slate-500">
+              <li>✕ المنتجات متفرقة</li>
+              <li>✕ مساحة فوق المرحاض غير مستغلة</li>
+              <li>✕ صعوبة تلقى المستلزمات</li>
+              <li>✕ فوضى فوق المغسلة والزوايا</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section class="border-t border-stone-200/80 bg-white px-4 py-6">
+      <h2 class="mb-3 text-base font-black text-[#35483D]">الأسئلة الشائعة</h2>
+      <div class="space-y-2.5 text-xs">
+        <details class="rounded-xl border border-stone-200 bg-[#FAF8F5] p-3.5">
+          <summary class="cursor-pointer font-extrabold text-[#35483D]">شحال فيه من رف؟</summary>
+          <p class="mt-2 leading-relaxed text-slate-600">
+            المنظم فيه ثلاثة رفوف مفتوحة لتنظيم المناشف ومستحضرات العناية ومستلزمات الحمام.
+          </p>
+        </details>
+        <details class="rounded-xl border border-stone-200 bg-[#FAF8F5] p-3.5">
+          <summary class="cursor-pointer font-extrabold text-[#35483D]">واش كياخذ مساحة كبيرة فالحمام؟</summary>
+          <p class="mt-2 leading-relaxed text-slate-600">
+            التصميم ديالو كيستغل المساحة العمودية فوق المرحاض، وكيعاونك تزيد مساحة التخزين بلا ما تزاحم الأرضية.
+          </p>
+        </details>
+        <details class="rounded-xl border border-stone-200 bg-[#FAF8F5] p-3.5">
+          <summary class="cursor-pointer font-extrabold text-[#35483D]">شنو نقدر نحط فوق الرفوف؟</summary>
+          <p class="mt-2 leading-relaxed text-slate-600">
+            تقدر تستعملها للمناشف، مستحضرات العناية، ومنتجات الحمام المناسبة لحجم الرفوف.
+          </p>
+        </details>
+        <details class="rounded-xl border border-stone-200 bg-[#FAF8F5] p-3.5">
+          <summary class="cursor-pointer font-extrabold text-[#35483D]">شحال الثمن وكيفاش نخلص؟</summary>
+          <p class="mt-2 leading-relaxed text-slate-600">
+            الثمن هو 229 درهم، مع التوصيل المجاني والدفع عند الاستلام.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- الفوتر مع لوغو ZikMora بخط Cinzel Decorative -->
+    <footer class="border-t border-stone-200 bg-[#35483D] px-5 pt-7 pb-6 text-center text-white">
+      <div class="zikmora-logo text-2xl font-black text-stone-300">
+        ZikMora
+      </div>
+      <p class="mt-1 text-[11px] font-semibold text-slate-300">
+        توصيل مجاني لجميع المدن • الدفع عند الاستلام
+      </p>
+      <p class="mt-4 border-t border-white/10 pt-3 text-[11px] text-slate-400">
+        © 2026 ZikMora — جميع الحقوق محفوظة
+      </p>
+    </footer>
+
+    <!-- نافذة تأكيد الطلب -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
+      <div class="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-2xl">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl font-black text-green-700">
+          ✓
+        </div>
+        <h3 class="mt-4 text-lg font-black text-[#35483D]">تم تسجيل طلبك بنجاح!</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+          شكراً لطلبك من <span class="zikmora-logo font-bold text-green-700">ZikMora</span>. غادي نتصلو بك قريباً لتأكيد الطلب.
+        </p>
+
+        <div id="modalOrderDetails" class="mt-4 space-y-1 rounded-2xl border border-stone-200 bg-[#FAF8F5] p-3.5 text-right text-xs text-slate-700"></div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="mt-5 min-h-[48px] w-full cursor-pointer rounded-xl bg-green-700 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-green-800"
+        >
+          حسناً
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzoqU6mbV-UzE2y62ooiyyZ4hy-o6WlEbMpXbRPjORb0oNt0tljSsJb3piVpnKoX_UfrQ/exec';
+
+    const form = document.getElementById('codForm');
+    const pack = 'منظم رفوف الحمام - قطعة واحدة';
+    const price = '229 درهم';
+    const summaryPack = document.getElementById('summaryPack');
+    const summaryPrice = document.getElementById('summaryPrice');
+    const formError = document.getElementById('formError');
+    const submitBtn = document.getElementById('submitBtn');
+    const successModal = document.getElementById('successModal');
+    const modalOrderDetails = document.getElementById('modalOrderDetails');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    // منتج واحد فقط، لذلك لا نحتاج إلى اختيار المنتج داخل Checkout.
+    summaryPack.textContent = 'منظم رفوف الحمام (x1)';
+    summaryPrice.textContent = price;
+
+    function isValidMoroccanPhone(phone) {
+      const cleaned = phone.replace(/[\s\-().+]/g, '');
+      return /^(0[567]\d{8}|212[567]\d{8})$/.test(cleaned);
+    }
+
+    function showError(message) {
+      formError.textContent = message;
+      formError.classList.remove('hidden');
+    }
+
+    function hideError() {
+      formError.textContent = '';
+      formError.classList.add('hidden');
+    }
+
+    function openSuccessModal(name, phone, city, pack, price) {
+      modalOrderDetails.innerHTML = `
+        <p><strong>الاسم:</strong> ${name}</p>
+        <p><strong>الهاتف:</strong> <span dir="ltr">${phone}</span></p>
+        <p><strong>المدينة:</strong> ${city}</p>
+        <p><strong>العرض:</strong> ${pack} — <strong class="text-green-700">${price}</strong></p>
+      `;
+
+      successModal.classList.remove('hidden');
+      successModal.classList.add('flex');
+
+      form.reset();
+    }
+
+    let pendingOrder = null;
+    let submitting = false;
+    const sentLeads = new Set();
+    function sendOrder(payload, requestId) {
+      return new Promise((resolve, reject) => {
+        const frame = document.createElement('iframe');
+        frame.name = 'order_' + requestId;
+        frame.hidden = true;
+        const post = document.createElement('form');
+        post.method = 'POST'; post.action = GOOGLE_SCRIPT_URL;
+        post.target = frame.name; post.hidden = true;
+        for (const [key, value] of Object.entries(payload)) {
+          const input = document.createElement('input');
+          input.type = 'hidden'; input.name = key; input.value = value;
+          post.appendChild(input);
+        }
+        function cleanup() {
+          clearTimeout(timer); window.removeEventListener('message', receive);
+          post.remove(); frame.remove();
+        }
+        function receive(event) {
+          const data = event.data;
+          if (!/^https:\/\/([a-z0-9-]+\.)?googleusercontent\.com$|^https:\/\/script\.google\.com$/i.test(event.origin)) return;
+          if (!data || data.type !== 'ZIKMORA_ORDER_RESULT' || data.requestId !== requestId) return;
+          cleanup();
+          if (data.result === 'success') resolve(data); else reject(new Error('Order not confirmed'));
+        }
+        const timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 45000);
+        window.addEventListener('message', receive);
+        document.body.append(frame, post); post.submit();
+      });
+    }
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (submitting) return;
+      hideError();
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const city = document.getElementById('customerCity').value.trim();
+
+      if (name.length < 2) {
+        showError('المرجو ادخال الاسم الكامل بشكل صحيح.');
+        return;
+      }
+
+      if (!isValidMoroccanPhone(phone)) {
+        showError('المرجو ادخال رقم الهاتف بشكل صحيح.');
+        return;
+      }
+
+      if (city.length < 2) {
+        showError('المرجو ادخال اسم المدينة.');
+        return;
+      }
+
+      submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جاري تسجيل الطلب...';
+      const details = {Name:name, Phone:phone, City:city, Pack:pack, Price:price};
+      const signature = JSON.stringify(details);
+      if (!pendingOrder || pendingOrder.signature !== signature) {
+        pendingOrder = {signature, id: crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2,'0')).join('')};
+      }
+      const requestId = pendingOrder.id;
+      try {
+        await sendOrder({...details, RequestId:requestId}, requestId);
+        if (!sentLeads.has(requestId) && typeof fbq === 'function') {
+          sentLeads.add(requestId);
+          fbq('track', 'Lead', {value:229, currency:'MAD', content_name:pack}, {eventID:requestId});
+        }
+        pendingOrder = null;
+        openSuccessModal(name, phone, city, pack, price);
+      } catch (err) {
+        showError('لم نتأكد من تسجيل الطلب. المرجو إعادة المحاولة بنفس المعلومات.');
+      } finally {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'اطلب الآن';
+      }
+    });
+
+    closeModalBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      successModal.classList.add('hidden');
+      successModal.classList.remove('flex');
+    });
+
+  </script>
+</body>
+</html>
